@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add a command to copy whole lines without a trailing newline while preserving the editor selection.
+- Add a setting to hide the TriClick status bar item.
+
 - Align README demo previews so clicking the GIF opens the MP4, and match the Marketplace / settings copy to the README (gutter click, multi-line selection wording).
 - Show the current on/off state in the status bar and toggle automatic adjustment by clicking it.
 - Write the toggle to the scope that currently defines `selectLineWithoutNewline.enabled`, so a workspace override no longer makes the toggle appear to do nothing.

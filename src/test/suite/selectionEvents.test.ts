@@ -6,6 +6,7 @@ import * as vscode from 'vscode';
 import { adjustSelectionCore, expandToLinesWithoutNewlineCore } from '../../selectionAdjuster';
 
 interface MockStatusBarItem {
+  visible: boolean;
   text: string;
   tooltip: unknown;
   command?: string;
@@ -24,6 +25,8 @@ interface SettingUpdate {
 // Load a fresh extension module without registering a second real VS Code listener.
 function createHarness(document: vscode.TextDocument, initialSelections: vscode.Selection[]) {
   let listener: ((event: vscode.TextEditorSelectionChangeEvent) => void) | undefined;
+  let configurationChanged: ((event: { affectsConfiguration(section: string): boolean }) => void) | undefined;
+  let clipboardText: string | undefined;
   let writes = 0;
   let selections = initialSelections;
   let workspaceValue: boolean | undefined;
@@ -41,6 +44,8 @@ function createHarness(document: vscode.TextDocument, initialSelections: vscode.
   const extensionExports: { activate?: (context: unknown) => void } = {};
   const mockVscode = {
     Selection: vscode.Selection,
+    EndOfLine: vscode.EndOfLine,
+    env: { clipboard: { async writeText(text: string) { clipboardText = text; } } },
     ThemeColor: vscode.ThemeColor,
     StatusBarAlignment: vscode.StatusBarAlignment,
     ConfigurationTarget: vscode.ConfigurationTarget,
@@ -55,18 +60,20 @@ function createHarness(document: vscode.TextDocument, initialSelections: vscode.
       }
     },
     window: {
+      activeTextEditor: editor,
       onDidChangeTextEditorSelection(callback: typeof listener) {
         listener = callback;
         return disposable;
       },
       createStatusBarItem() {
         const item: MockStatusBarItem = {
+          visible: false,
           text: '',
           tooltip: undefined,
           command: undefined,
           backgroundColor: undefined,
-          show() {},
-          hide() {},
+          show() { this.visible = true; },
+          hide() { this.visible = false; },
           dispose() {}
         };
         statusBarItems.push(item);
@@ -86,7 +93,8 @@ function createHarness(document: vscode.TextDocument, initialSelections: vscode.
           }
         };
       },
-      onDidChangeConfiguration() {
+      onDidChangeConfiguration(callback: typeof configurationChanged) {
+        configurationChanged = callback;
         return disposable;
       }
     }
@@ -109,6 +117,10 @@ function createHarness(document: vscode.TextDocument, initialSelections: vscode.
     settings,
     statusBarItems,
     settingUpdates,
+    get clipboardText() { return clipboardText; },
+    notifyConfigurationChanged() {
+      configurationChanged?.({ affectsConfiguration: (section) => section === 'selectLineWithoutNewline' });
+    },
     get writes() { return writes; },
     setWorkspaceValue(value: boolean | undefined) { workspaceValue = value; },
     async runCommand(id: string) {
@@ -203,4 +215,35 @@ suite('Selection event handling', () => {
     ]);
     assert.strictEqual(harness.statusBarItems[0].text, '$(circle-slash) TriClick');
   });
+  test('Status bar visibility follows settings without disabling adjustment', async () => {
+    const doc = await vscode.workspace.openTextDocument({ content: 'first\nsecond' });
+    const harness = createHarness(doc, [new vscode.Selection(0, 0, 1, 0)]);
+    const item = harness.statusBarItems[0];
+
+    assert.strictEqual(item.visible, true);
+    harness.settings.showStatusBar = false;
+    harness.notifyConfigurationChanged();
+    assert.strictEqual(item.visible, false);
+
+    harness.emit(vscode.TextEditorSelectionChangeKind.Mouse);
+    assert.strictEqual(harness.writes, 1);
+
+    harness.settings.showStatusBar = true;
+    harness.notifyConfigurationChanged();
+    assert.strictEqual(item.visible, true);
+  });
+
+  test('Copy lines preserves CRLF and leaves the selections in place', async () => {
+    const doc = await vscode.workspace.openTextDocument({ content: 'first\r\nsecond\r\nthird\r\nlast' });
+    const selections = [new vscode.Selection(3, 1, 3, 1), new vscode.Selection(2, 0, 0, 1)];
+    const harness = createHarness(doc, selections);
+    harness.settings.enabled = false;
+
+    await harness.runCommand('selectLineWithoutNewline.copyLines');
+
+    assert.strictEqual(harness.clipboardText, 'first\r\nsecond\r\nlast');
+    assert.strictEqual(harness.editor.selections, selections);
+    assert.strictEqual(harness.writes, 0);
+  });
+
 });

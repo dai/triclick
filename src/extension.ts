@@ -9,6 +9,7 @@ import {
 const CONFIG_SECTION = 'selectLineWithoutNewline';
 const TOGGLE_COMMAND = 'selectLineWithoutNewline.toggleEnabled';
 const SELECT_LINE_COMMAND = 'selectLineWithoutNewline.selectLine';
+const COPY_LINES_COMMAND = 'selectLineWithoutNewline.copyLines';
 
 let isAdjusting = false;
 
@@ -47,6 +48,12 @@ function getEnabledSettingTarget(): vscode.ConfigurationTarget {
  * クリックでトグルできるため、切り替え結果のフィードバックも兼ねる。
  */
 function updateStatusBarItem(item: vscode.StatusBarItem): void {
+  if (!vscode.workspace.getConfiguration(CONFIG_SECTION).get<boolean>('showStatusBar', true)) {
+    item.hide();
+    return;
+  }
+
+  item.show();
   const { enabled, handleMultiLine } = getOptions();
 
   if (!enabled) {
@@ -68,12 +75,11 @@ function updateStatusBarItem(item: vscode.StatusBarItem): void {
 }
 
 export function activate(context: vscode.ExtensionContext) {
-  // 現在の有効/無効を常に確認できるようにする。クリックで切り替えられる。
+  // 現在の有効/無効を確認できるようにする。クリックで切り替えられる。
   // トースト通知の代わりにこれを見せることで、切り替えのたびに通知が出ない。
   const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 100);
   statusBarItem.command = TOGGLE_COMMAND;
   updateStatusBarItem(statusBarItem);
-  statusBarItem.show();
 
   const selectionDisposable = vscode.window.onDidChangeTextEditorSelection((event) => {
     // 自身の補正が発火させる選択変更イベントでの再帰呼び出しを防止する。
@@ -140,6 +146,21 @@ export function activate(context: vscode.ExtensionContext) {
     );
   });
 
+  const copyLinesDisposable = vscode.commands.registerCommand(COPY_LINES_COMMAND, async () => {
+    const editor = vscode.window.activeTextEditor;
+    if (!editor) {
+      return;
+    }
+
+    const { document } = editor;
+    const ranges = editor.selections.map((selection) =>
+      expandToLinesWithoutNewlineCore(document, selection, createSelection)
+    );
+    ranges.sort((a, b) => a.start.compareTo(b.start) || a.end.compareTo(b.end));
+    const eol = document.eol === vscode.EndOfLine.CRLF ? '\r\n' : '\n';
+    await vscode.env.clipboard.writeText(ranges.map((range) => document.getText(range)).join(eol));
+  });
+
   // 設定ファイルを直接編集した場合も、ステータスバーの表示を追従させる。
   const configurationDisposable = vscode.workspace.onDidChangeConfiguration((event) => {
     if (event.affectsConfiguration(CONFIG_SECTION)) {
@@ -151,6 +172,7 @@ export function activate(context: vscode.ExtensionContext) {
     selectionDisposable,
     toggleDisposable,
     selectLineDisposable,
+    copyLinesDisposable,
     statusBarItem,
     configurationDisposable
   );
