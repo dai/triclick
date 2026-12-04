@@ -41,6 +41,11 @@
         "command": "selectLineWithoutNewline.selectLine",
         "title": "%command.selectLine.title%",
         "enablement": "editorIsOpen"
+      },
+      {
+        "command": "selectLineWithoutNewline.copyLines",
+        "title": "%command.copyLines.title%",
+        "enablement": "editorIsOpen"
       }
     ],
     "menus": {
@@ -48,12 +53,20 @@
         {
           "command": "selectLineWithoutNewline.selectLine",
           "when": "editorIsOpen"
+        },
+        {
+          "command": "selectLineWithoutNewline.copyLines",
+          "when": "editorIsOpen"
         }
       ],
       "editor/context": [
         {
           "command": "selectLineWithoutNewline.selectLine",
           "group": "9_cutcopypaste@100"
+        },
+        {
+          "command": "selectLineWithoutNewline.copyLines",
+          "group": "9_cutcopypaste@101"
         }
       ]
     },
@@ -69,6 +82,11 @@
           "type": "boolean",
           "default": true,
           "description": "%configuration.handleMultiLine.description%"
+        },
+        "selectLineWithoutNewline.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "%configuration.showStatusBar.description%"
         }
       }
     }

@@ -52,6 +52,7 @@ VS Codeの設定（`Ctrl+,` / `Cmd+,`）で、以下の項目を変更できま�
 | :--- | :--- | :--- | :--- |
 | `selectLineWithoutNewline.enabled` | `boolean` | `true` | 行末の改行を自動除外する機能の有効・無効を切り替えます。 |
 | `selectLineWithoutNewline.handleMultiLine` | `boolean` | `true` | 複数行の選択でも最終行の末尾改行を除外します。 |
+| `selectLineWithoutNewline.showStatusBar` | `boolean` | `true` | ステータスバーに TriClick を表示します。 |
 
 ## コマンド
 
@@ -65,6 +66,8 @@ VS Codeの設定（`Ctrl+,` / `Cmd+,`）で、以下の項目を変更できま�
 「改行を含めずに行を選択」には既定のキーバインドはありません。キーボードショートカットの設定でコマンド `selectLineWithoutNewline.selectLine` に任意のキーを割り当ててください。
 
 このコマンドはエディタの右クリックメニューからも実行できます。また、自動補正の有効/無効はステータスバー右側の **TriClick** をクリックしても切り替えられます（無効時は警告色で表示されます）。
+
+エディターの右クリックメニューやコマンドパレットの **TriClick: 改行を含めずに行をコピー** で、現在行または選択範囲が属する行を、末尾の改行なしでコピーできます。選択範囲は変わりません。複数の選択範囲は文書内の順に改行でつなぎます。ショートカットを割り当てる場合のコマンド ID は `selectLineWithoutNewline.copyLines` です。
 
 ## 動作上の制限
 
@@ -155,6 +158,7 @@ Open VS Code Settings (`Ctrl+,` / `Cmd+,`) to change these options.
 | :--- | :--- | :--- | :--- |
 | `selectLineWithoutNewline.enabled` | `boolean` | `true` | Enables or disables automatic exclusion of the trailing newline. |
 | `selectLineWithoutNewline.handleMultiLine` | `boolean` | `true` | Also excludes the final newline in multi-line selections. |
+| `selectLineWithoutNewline.showStatusBar` | `boolean` | `true` | Shows TriClick in the status bar. |
 
 ### Commands
 
@@ -168,6 +172,8 @@ Run these from the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
 The select-line command has no default keybinding. Assign any key to the command `selectLineWithoutNewline.selectLine` in the Keyboard Shortcuts settings.
 
 You can also run the command from the editor's context menu, and toggle automatic adjustment by clicking **TriClick** on the right side of the status bar (it turns warning-colored while disabled).
+
+**TriClick: Copy Line(s) Without Newline** copies the current line or the lines spanned by the selection from the Command Palette or editor context menu. The selection stays in place. Multiple selections are joined in document order with a line break. To assign a shortcut, use the command ID `selectLineWithoutNewline.copyLines`.
 
 ### Limitations
 
