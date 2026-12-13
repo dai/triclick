@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.4
 
 - Add a command to copy whole lines without a trailing newline while preserving the editor selection.
 - Add a setting to hide the TriClick status bar item.
