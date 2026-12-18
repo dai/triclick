@@ -117,7 +117,7 @@
     "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^4.1.1",
     "eslint": "^10.17.0",
-    "glob": "^15.0.3",
+    "glob": "^15.0.5",
     "mocha": "^11.8.0",
     "typescript": "^5.4.5"
   },
