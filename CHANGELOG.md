@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.5
+
+- Publish to the Open VSX Registry in addition to the Visual Studio Marketplace.
+- Put English first in the README, and explain the problem TriClick solves and how Delete behaves after a line selection.
+- Add search keywords and leave the demo media out of the VSIX.
+
 ## 0.0.4
 
 - Add a command to copy whole lines without a trailing newline while preserving the editor selection.
