@@ -4,7 +4,7 @@ name: Release
 # 一致することを確認したうえで、テスト・VSIX作成・GitHub Release への添付を行い、
 # リポジトリシークレット OVSX_PAT が設定されていれば Open VSX へ、
 # Marketplace へは Trusted Publishing（OIDC、トークン不要）で公開する。
-# 事前に Marketplace の publisher 管理画面でこのリポジトリと release.yml を登録しておくこと。
+# 事前に Marketplace の publisher 管理画面でこのリポジトリと release.yaml を登録しておくこと。
 on:
   push:
     tags:
