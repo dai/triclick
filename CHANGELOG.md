@@ -4,6 +4,7 @@
 
 - Publish to the Open VSX Registry in addition to the Visual Studio Marketplace.
 - Put English first in the README, and explain the problem TriClick solves and how Delete behaves after a line selection.
+- Publish to the Marketplace with Trusted Publishing (OIDC) instead of a Personal Access Token.
 - Add search keywords and leave the demo media out of the VSIX.
 
 ## 0.0.4

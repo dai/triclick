@@ -3,7 +3,8 @@ name: Release
 # v* タグ（例: v0.0.3）を push すると、そのタグと package.json の version が
 # 一致することを確認したうえで、テスト・VSIX作成・GitHub Release への添付を行い、
 # リポジトリシークレット OVSX_PAT が設定されていれば Open VSX へ、
-# VSCE_PAT が設定されていれば Marketplace へも公開する。
+# Marketplace へは Trusted Publishing（OIDC、トークン不要）で公開する。
+# 事前に Marketplace の publisher 管理画面でこのリポジトリと release.yml を登録しておくこと。
 on:
   push:
     tags:
@@ -11,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release:
@@ -47,7 +49,5 @@ jobs:
         run: npx ovsx publish *.vsix
       - name: Publish to the Marketplace
         # Open VSX への公開が失敗しても Marketplace への公開は試みる
-        if: ${{ !cancelled() && steps.package.outcome == 'success' && env.VSCE_PAT != '' }}
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: npx vsce publish -p "$VSCE_PAT" --packagePath *.vsix
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
+        run: npx vsce publish --oidc --packagePath *.vsix
