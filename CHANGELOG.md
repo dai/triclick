@@ -2,7 +2,7 @@
 
 ## 0.0.5
 
-- Publish to the Open VSX Registry in addition to the Visual Studio Marketplace.
+- Prepare the release workflow to publish to the Open VSX Registry when `OVSX_PAT` is set.
 - Put English first in the README, and explain the problem TriClick solves and how Delete behaves after a line selection.
 - Publish to the Marketplace with Trusted Publishing (OIDC) instead of a Personal Access Token.
 - Add search keywords and leave the demo media out of the VSIX.

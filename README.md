@@ -32,10 +32,7 @@ Triple-clicking a line in VS Code also selects its line break. Paste that into a
 
 Requires VS Code 1.90.0 or later.
 
-- **VS Code:** [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=dai.select-line-without-newline)
-- **VSCodium and other editors that use Open VSX:** [Open VSX Registry](https://open-vsx.org/extension/dai/select-line-without-newline)
-
-Search for `TriClick` in the Extensions view, or run:
+Published on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=dai.select-line-without-newline). Search for `TriClick` in the Extensions view, or run:
 
 ```bash
 code --install-extension dai.select-line-without-newline
@@ -109,7 +106,7 @@ npm run package
 
 ### Feedback
 
-If TriClick saves you some cleanup, a rating on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=dai.select-line-without-newline&ssr=false#review-details) or [Open VSX](https://open-vsx.org/extension/dai/select-line-without-newline/reviews) helps others find it. Bug reports and ideas are welcome in [Issues](https://github.com/dai/triclick/issues).
+If TriClick saves you some cleanup, a rating on the [Marketplace](https://marketplace.visualstudio.com/items?itemName=dai.select-line-without-newline&ssr=false#review-details) helps others find it. Bug reports and ideas are welcome in [Issues](https://github.com/dai/triclick/issues).
 
 ### License
 
@@ -149,7 +146,7 @@ VS Codeでは、行をトリプルクリックすると改行まで選択され�
 
 VS Code 1.90.0以降に対応しています。
 
-[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=dai.select-line-without-newline) と [Open VSX Registry](https://open-vsx.org/extension/dai/select-line-without-newline)（VSCodiumなど向け）で公開しています。拡張機能ビューで `dai.select-line-without-newline` を検索するか、以下を実行してインストールできます。
+[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=dai.select-line-without-newline)で公開しています。拡張機能ビューで `dai.select-line-without-newline` を検索するか、以下を実行してインストールできます。
 
 ```bash
 code --install-extension dai.select-line-without-newline
